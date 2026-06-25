@@ -1,0 +1,19 @@
+[
+ {
+    "usename":"wrongname123@open.com",
+    "password" :"wrong123"
+
+ },
+ {
+    "usename":"invalid@test.com",
+    "password" :"  "
+
+ },
+ {
+    "usename":"pwbatchtest@open.com",
+    "password" :"wrong127673"
+
+ }
+
+
+]
