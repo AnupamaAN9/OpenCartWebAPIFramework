@@ -8,11 +8,7 @@ export class HomePage extends BasePage  {
     //private Locators
       private readonly logoutLink:Locator;
 
-      private readonly headers :Locator
-      private readonly search :Locator
-      private readonly searchIcon:Locator
-
-    
+      private readonly headers :Locator 
 
      //const... of the class :init the locators
      constructor(page : Page){
@@ -20,15 +16,11 @@ export class HomePage extends BasePage  {
        
         this.logoutLink = page.getByRole('link',{name: 'Logout'});
         this.headers=page.getByRole('heading', {level:2});
-        this.search=page.getByRole('textbox', { name: 'Search' });
-        this.searchIcon=page.locator('div#search button');
+       
        
      }
         //public page actions(method)/behaviour
       
-        async getHomePageTitle(): Promise<String>{
-            return await this.page.title(); 
-        }
 
        async isLogoutLinkExits(): Promise<boolean>{
             return this.logoutLink.isVisible();
@@ -41,7 +33,7 @@ export class HomePage extends BasePage  {
 
         async doSearch(searchkey:string):Promise<void>{
                console.log(`search key : ${searchkey}` );
-               await this.search.fill(searchkey);
+               await this.searchBox.fill(searchkey)
                await this.searchIcon.click();
 
         }

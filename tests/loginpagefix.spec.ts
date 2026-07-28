@@ -10,7 +10,7 @@ test.beforeEach(async ({loginPage, homePage})=>{
 })
 
 test('login page title test', async ({loginPage})=>{
-    const pagetitle=await loginPage.getLoginPageTitle();
+    const pagetitle=await loginPage.getPageTitle();
     console.log('Login Page title', pagetitle);
     expect(pagetitle).toBe('Account Login');
     
@@ -25,7 +25,7 @@ test('forgot password link exits test', async ({loginPage})=>{
 test('user is able to login', async ({loginPage,homePage})=>{
     await loginPage.doLogin(process.env.APP_USERNAME! , process.env.APP_PASSWORD!);
     expect.soft(await homePage.isLogoutLinkExits()).toBeTruthy();
-    expect.soft(await homePage.getHomePageTitle()).toBe('My Account');
+    expect.soft(await homePage.getPageTitle()).toBe('My Account');
 });
 
 
